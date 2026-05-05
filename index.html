@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memento Mori — How many of us will be remembered?</title>
+<meta name="description" content="An interactive meditation on memory, mortality, and the vanishing odds of being remembered. Of the 8.1 billion people alive today, how many names will survive 50, 500, or 5,000 years?">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Memento Mori — How many of us will be remembered?">
+<meta property="og:description" content="An interactive meditation on memory, mortality, and the vanishing odds of being remembered.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Memento Mori — How many of us will be remembered?">
+<meta name="twitter:description" content="Of the 8.1 billion alive today, how many will be remembered in 50, 500, or 5,000 years?">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --ink-faint: #888;
+    --rule: rgba(0,0,0,0.1);
+    --accent: #1a1a1a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0e0c;
+      --surface: #1a1916;
+      --ink: #e8e6e0;
+      --ink-soft: #aaa;
+      --ink-faint: #777;
+      --rule: rgba(255,255,255,0.1);
+      --accent: #e8e6e0;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 4rem;
+    border-bottom: 0.5px solid var(--rule);
+    margin-bottom: 4rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.1;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Essay */
+  .essay {
+    margin-bottom: 4rem;
+  }
+
+  .essay p {
+    margin: 0 0 1.25rem;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .essay p:first-child::first-letter {
+    font-family: var(--serif);
+    font-size: 56px;
+    float: left;
+    line-height: 0.9;
+    padding: 6px 8px 0 0;
+    font-weight: 400;
+  }
+
+  .pull {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2rem 0;
+  }
+
+  /* Section heading */
+  h2.section {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 32px;
+    margin: 4rem 0 0.5rem;
+    letter-spacing: -0.005em;
+  }
+
+  .section-sub {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 2rem;
+  }
+
+  /* Controls */
+  .control-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .control-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+    display: block;
+  }
+
+  .def-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .def-btn {
+    background: transparent;
+    border: 0.5px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+
+  .def-btn:hover { background: var(--surface); color: var(--ink); }
+  .def-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .digital-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 0.5px solid var(--rule);
+  }
+
+  .digital-toggle-row label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .digital-toggle-row input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    accent-color: var(--accent);
+  }
+
+  .digital-hint {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-left: auto;
+  }
+
+  .def-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+    line-height: 1.6;
+    min-height: 3rem;
+  }
+
+  /* Slider */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -7px;
+    height: 18px;
+    width: 18px;
+    background: var(--ink);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    height: 18px;
+    width: 18px;
+    background: var(--ink);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .time-out {
+    font-family: var(--serif);
+    font-size: 18px;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  .slider-marks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  /* Big card */
+  .big-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 0.5px solid var(--rule);
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .big-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 8px;
+  }
+
+  .big-number {
+    font-family: var(--serif);
+    font-size: clamp(48px, 9vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .percent-line {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .bar-track {
+    margin-top: 1.25rem;
+    height: 6px;
+    background: var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--ink);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Charts */
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    margin: 1.5rem 0;
+  }
+
+  .chart-note {
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Personal section */
+  .personal-section {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 0.5px solid var(--rule);
+    padding: 2rem;
+    margin: 3rem 0;
+  }
+
+  .personal-inputs {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .personal-inputs label {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .personal-inputs input {
+    background: var(--bg);
+    border: 0.5px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .personal-line {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 1.5rem 0 0;
+    color: var(--ink);
+  }
+
+  .share-card {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: var(--bg);
+    border-radius: 8px;
+    border: 0.5px dashed var(--rule);
+    text-align: center;
+  }
+
+  .share-card-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 1.5rem;
+  }
+
+  .share-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .share-btn {
+    background: transparent;
+    border: 0.5px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+
+  .share-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .share-btn.copied {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--rule);
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+  }
+
+  footer p { margin: 0 0 0.75rem; }
+
+  footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+  }
+
+  footer a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<main class="container">
+
+  <header class="hero">
+    <p class="hero-eyebrow">Memento Mori</p>
+    <h1>Of the 8.1 billion alive now,<br>how many will be remembered?</h1>
+    <p class="hero-sub">A meditation on memory, mortality, and the mathematics of being forgotten.</p>
+  </header>
+
+  <section class="essay">
+    <p>There is an old idea that we die twice. Once when our body fails, and again when our name is spoken for the last time. The first death is biological and largely outside our control. The second is statistical, and it is the subject of this page.</p>
+
+    <p>Most of what we call immortality is really just a wager against the second death — a hope that some trace of us will outlast the people who knew us. A book. A building. A child who tells their child. A line on a tombstone that someone, eventually, still pauses to read.</p>
+
+    <p class="pull">The honest accounting is humbling. Roughly 117 billion humans have ever lived. Of those, perhaps two million have a Wikipedia entry. That is one in fifty-eight thousand.</p>
+
+    <p>This dashboard is an attempt to make those odds visible. It lets you choose what "remembered" means — from the most permissive definition (named in any surviving record at all) down to the rarest (a name still invoked centuries later in scholarship and culture). It lets you slide forward in time and watch the population of the remembered collapse. And it lets you put your own birth year into the calculation, which is either grounding or unsettling depending on the hour you read this.</p>
+
+    <p>The numbers are estimates. They are defensible but not academic, anchored to UN demographic data, the Population Reference Bureau, Wikipedia biography counts, and the surviving prosopographies of the ancient world. Treat them as the right order of magnitude rather than precise predictions. The shape of the curves matters more than any individual number on them.</p>
+
+    <p>The point is not to depress. The point is to clarify. Once you see how thin the line of memory really is, the things you choose to do — and the people you choose to remember — start to feel like they matter in a different way.</p>
+  </section>
+
+  <h2 class="section">The dashboard</h2>
+  <p class="section-sub">Pick a definition. Slide through time. Watch the numbers fall.</p>
+
+  <div class="control-group">
+    <p class="control-label">What counts as remembered</p>
+    <div class="def-tabs" id="def-tabs">
+      <button data-def="record" class="def-btn">In any surviving record</button>
+      <button data-def="personal" class="def-btn">By someone who knew them</button>
+      <button data-def="named" class="def-btn">By name, by strangers</button>
+      <button data-def="cultural" class="def-btn">In active cultural memory</button>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <div class="digital-toggle-row">
+      <label>
+        <input type="checkbox" id="digital-toggle">
+        <span>Born after the internet (post-1995)</span>
+      </label>
+      <span class="digital-hint">applies digital-era curve</span>
+    </div>
+  </div>
+
+  <p class="def-desc" id="def-desc"></p>
+
+  <div class="control-group">
+    <p class="control-label">Years after death</p>
+    <div class="slider-row">
+      <input type="range" min="0" max="6" value="2" step="1" id="time-slider">
+      <span class="time-out" id="time-out">100 years</span>
+    </div>
+    <div class="slider-marks">
+      <span>10y</span><span>50y</span><span>100y</span><span>500y</span><span>1ky</span><span>2ky</span><span>5ky</span>
+    </div>
+  </div>
+
+  <div class="big-card">
+    <p class="big-label">Estimated remembered</p>
+    <p class="big-number" id="big-number">—</p>
+    <p class="percent-line" id="percent-line">—</p>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+  </div>
+
+  <h2 class="section">Decay curve</h2>
+  <p class="section-sub">Probability of being remembered, plotted against time. Logarithmic on both axes.</p>
+  <div class="chart-wrap">
+    <canvas id="decay-chart" role="img" aria-label="Logarithmic decay curve showing the probability of being remembered over time."></canvas>
+  </div>
+
+  <h2 class="section">Historical backtest</h2>
+  <p class="section-sub">If the model is right, it should retroactively predict how many ancient people we still know about. It mostly doesn't — and that's instructive.</p>
+  <div class="chart-wrap" style="height: 280px;">
+    <canvas id="backtest-chart" role="img" aria-label="Bar chart comparing predicted versus actual surviving named individuals from ancient cohorts."></canvas>
+  </div>
+  <p class="chart-note" id="backtest-note">—</p>
+
+  <div class="personal-section">
+    <h2 class="section" style="margin-top: 0;">Your number</h2>
+    <p class="section-sub" style="margin-bottom: 0;">A more personal version of the same question.</p>
+    <div class="personal-inputs">
+      <label>Birth year</label>
+      <input type="number" id="birth-year" value="1985" min="1900" max="2025" style="width: 100px;">
+      <label>Expected lifespan</label>
+      <input type="number" id="lifespan" value="80" min="40" max="120" style="width: 80px;">
+    </div>
+    <p class="personal-line" id="personal-line">—</p>
+
+    <div class="share-card">
+      <p class="share-card-quote" id="share-quote">—</p>
+      <div class="share-actions">
+        <button class="share-btn" id="copy-btn">Copy quote</button>
+        <button class="share-btn" id="share-link-btn">Copy link</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong style="font-weight: 500; color: var(--ink-soft);">Sources & method.</strong> Estimates draw on the UN World Population Prospects (8.1B current population), Population Reference Bureau (~117B humans ever lived), Wikipedia biography counts (~2M), the Prosopography of the Roman Empire and similar classical archives, and standard genealogical research on personal-memory persistence. The four "remembered" definitions correspond to different orders of magnitude — civil/digital records (most permissive), living personal memory (the "second death"), named recognition by strangers (Wikipedia-tier), and active cultural memory (the rarest tier). The digital-era curve is speculative — link rot and format obsolescence may offset the apparent persistence of online traces.</p>
+    <p>Built as a personal exploration, not a scholarly claim. The shape of the curves matters more than any individual number on them.</p>
+    <p style="margin-top: 1.5rem; color: var(--ink-faint);">Memento mori &middot; <a href="#" id="permalink">share this page</a></p>
+  </footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function() {
+  const POP = 8.1e9;
+  const timePoints = [10, 50, 100, 500, 1000, 2000, 5000];
+
+  const definitions = {
+    record: {
+      label: 'In any surviving record',
+      desc: 'Named in any document, database, or digital trace that survives — civil records, photos, social media, gravestones. Most permissive definition.',
+      curve: t => {
+        if (t <= 50) return 0.99;
+        if (t <= 100) return 0.95;
+        if (t <= 500) return 0.40;
+        if (t <= 1000) return 0.10;
+        if (t <= 2000) return 0.02;
+        return 0.003;
+      },
+      digitalCurve: t => {
+        if (t <= 100) return 0.995;
+        if (t <= 500) return 0.85;
+        if (t <= 1000) return 0.55;
+        if (t <= 2000) return 0.20;
+        return 0.05;
+      }
+    },
+    personal: {
+      label: 'By someone who knew them',
+      desc: 'The "second death" — when the last living person who personally knew you dies. Bounded by human lifespan; the digital toggle has minimal effect since memory still requires a human.',
+      curve: t => {
+        if (t <= 30) return 0.95;
+        if (t <= 50) return 0.70;
+        if (t <= 80) return 0.30;
+        if (t <= 100) return 0.05;
+        return 0;
+      },
+      digitalCurve: t => {
+        if (t <= 30) return 0.95;
+        if (t <= 50) return 0.72;
+        if (t <= 80) return 0.32;
+        if (t <= 100) return 0.06;
+        return 0;
+      }
+    },
+    named: {
+      label: 'By name, by strangers',
+      desc: 'Recognized by name by people who never met them — Wikipedia-tier notability. Roughly 1 in 58,000 humans who ever lived have a Wikipedia biography.',
+      curve: t => {
+        const base = 1.7e-5;
+        if (t <= 100) return base;
+        if (t <= 500) return base * 0.6;
+        if (t <= 1000) return base * 0.4;
+        if (t <= 2000) return base * 0.25;
+        return base * 0.15;
+      },
+      digitalCurve: t => {
+        const base = 5e-5;
+        if (t <= 100) return base;
+        if (t <= 500) return base * 0.7;
+        if (t <= 1000) return base * 0.5;
+        if (t <= 2000) return base * 0.3;
+        return base * 0.18;
+      }
+    },
+    cultural: {
+      label: 'In active cultural memory',
+      desc: 'Names invoked in scholarship, art, or daily reference — the Hammurabi, Sappho, Caesar tier. Vanishingly rare regardless of medium.',
+      curve: t => {
+        const base = 8.5e-8;
+        if (t <= 100) return base * 5;
+        if (t <= 500) return base * 2;
+        if (t <= 1000) return base * 1.2;
+        if (t <= 2000) return base;
+        return base * 0.7;
+      },
+      digitalCurve: t => {
+        const base = 1.2e-7;
+        if (t <= 100) return base * 5;
+        if (t <= 500) return base * 2.2;
+        if (t <= 1000) return base * 1.4;
+        if (t <= 2000) return base * 1.1;
+        return base * 0.8;
+      }
+    }
+  };
+
+  const backtestData = [
+    { era: 'Sumer 3000 BCE', yearsAgo: 5000, popMillions: 14, actualNamed: 1500 },
+    { era: 'Egypt 1500 BCE', yearsAgo: 3500, popMillions: 50, actualNamed: 6000 },
+    { era: 'Classical Greece', yearsAgo: 2400, popMillions: 100, actualNamed: 18000 },
+    { era: 'Roman Empire', yearsAgo: 1900, popMillions: 200, actualNamed: 60000 },
+    { era: 'Medieval Europe', yearsAgo: 800, popMillions: 350, actualNamed: 90000 },
+    { era: 'Renaissance', yearsAgo: 500, popMillions: 450, actualNamed: 200000 }
+  ];
+
+  let currentDef = 'record';
+  let currentTimeIdx = 2;
+  let digitalMode = false;
+
+  const fmtTime = (t) => t >= 1000 ? (t/1000) + 'k years' : t + ' years';
+  const fmtNumber = (n) => {
+    if (n < 1) return '< 1';
+    if (n < 1e6) return Math.round(n).toLocaleString();
+    if (n < 1e9) return (n/1e6).toFixed(1) + ' million';
+    return (n/1e9).toFixed(2) + ' billion';
+  };
+
+  const getCurve = (defKey) => digitalMode ? definitions[defKey].digitalCurve : definitions[defKey].curve;
+
+  function isDarkMode() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function chartColors() {
+    const dark = isDarkMode();
+    return {
+      ink: dark ? '#e8e6e0' : '#1a1a1a',
+      inkSoft: dark ? '#aaa' : '#555',
+      accent: dark ? '#7fb3e6' : '#185FA5',
+      muted: dark ? '#666' : '#888780',
+      grid: dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+      fill: dark ? 'rgba(232,230,224,0.08)' : 'rgba(26,26,26,0.06)'
+    };
+  }
+
+  function update() {
+    const def = definitions[currentDef];
+    const curve = getCurve(currentDef);
+    const t = timePoints[currentTimeIdx];
+    const p = curve(t);
+    const remembered = POP * p;
+
+    document.getElementById('def-desc').textContent = def.desc;
+    document.getElementById('time-out').textContent = fmtTime(t);
+    document.getElementById('big-number').textContent = fmtNumber(remembered);
+
+    const pctStr = p < 0.0001 ? (p * 100).toExponential(1) + '%' : (p * 100).toFixed(2) + '%';
+    document.getElementById('percent-line').textContent = pctStr + ' of those alive today, ' + fmtTime(t) + ' after death';
+
+    const barPct = Math.max(0.5, Math.min(100, p * 100));
+    document.getElementById('bar-fill').style.width = barPct + '%';
+
+    document.querySelectorAll('.def-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.def === currentDef);
+    });
+
+    updatePersonal();
+    updateDecayChart();
+    updateBacktestChart();
+  }
+
+  function updatePersonal() {
+    const birth = parseInt(document.getElementById('birth-year').value) || 1985;
+    const span = parseInt(document.getElementById('lifespan').value) || 80;
+    const deathYear = birth + span;
+    const t = timePoints[currentTimeIdx];
+    const isDigital = birth >= 1995;
+
+    if (isDigital !== digitalMode) {
+      digitalMode = isDigital;
+      document.getElementById('digital-toggle').checked = digitalMode;
+    }
+
+    const curve = getCurve(currentDef);
+    const p = curve(t);
+    const yearWhen = deathYear + t;
+
+    let line, quote;
+    if (p < 1e-7) {
+      line = 'Almost certainly forgotten by ' + yearWhen + '.';
+      quote = '"By ' + yearWhen + ', I will almost certainly be forgotten. ' + Math.round(POP * p < 1 ? 0 : POP * p) + ' people from this generation may still be remembered."';
+    } else if (p < 1e-4) {
+      line = 'In ' + yearWhen + ', a ' + Math.round(1/p).toLocaleString() + '-to-1 chance against being remembered.';
+      quote = '"In ' + yearWhen + ', the odds against my being remembered will be ' + Math.round(1/p).toLocaleString() + ' to 1."';
+    } else if (p < 0.5) {
+      line = 'In ' + yearWhen + ', roughly a 1-in-' + Math.round(1/p) + ' chance of being remembered.';
+      quote = '"In ' + yearWhen + ', I have roughly a 1-in-' + Math.round(1/p) + ' chance of still being remembered."';
+    } else {
+      line = 'In ' + yearWhen + ', ' + Math.round(p * 100) + '% likely to still be remembered.';
+      quote = '"In ' + yearWhen + ', I am ' + Math.round(p * 100) + '% likely to still be remembered."';
+    }
+    document.getElementById('personal-line').textContent = line;
+    document.getElementById('share-quote').textContent = quote;
+  }
+
+  let decayChart = null;
+  function updateDecayChart() {
+    const colors = chartColors();
+    const baseCurve = definitions[currentDef].curve;
+    const digCurve = definitions[currentDef].digitalCurve;
+    const basePts = [], digPts = [];
+    for (let i = 0; i <= 50; i++) {
+      const t = Math.pow(10, i * (Math.log10(5000) / 50));
+      basePts.push({ x: t, y: Math.max(baseCurve(t) * 100, 1e-7) });
+      digPts.push({ x: t, y: Math.max(digCurve(t) * 100, 1e-7) });
+    }
+
+    if (decayChart) {
+      decayChart.data.datasets[0].data = basePts;
+      decayChart.data.datasets[1].data = digPts;
+      decayChart.update('none');
+      return;
+    }
+
+    decayChart = new Chart(document.getElementById('decay-chart'), {
+      type: 'line',
+      data: {
+        datasets: [
+          { label: 'Pre-internet', data: basePts, borderColor: colors.ink, backgroundColor: colors.fill, fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
+          { label: 'Digital-era', data: digPts, borderColor: colors.accent, borderDash: [4,4], backgroundColor: 'transparent', fill: false, tension: 0.3, pointRadius: 0, borderWidth: 2 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, position: 'top', align: 'end', labels: { font: { family: 'Inter', size: 11 }, color: colors.inkSoft, boxWidth: 16, boxHeight: 2 } },
+          tooltip: { callbacks: { title: (i) => Math.round(i[0].parsed.x) + ' years', label: (i) => i.dataset.label + ': ' + i.parsed.y.toFixed(4) + '%' } }
+        },
+        scales: {
+          x: { type: 'logarithmic', min: 1, max: 5000, title: { display: true, text: 'Years after death', font: { family: 'Inter', size: 11 }, color: colors.inkSoft }, ticks: { font: { family: 'Inter', size: 10 }, color: colors.inkSoft, callback: (v) => [1,10,100,1000].includes(v) ? v : '' }, grid: { color: colors.grid } },
+          y: { type: 'logarithmic', min: 1e-7, max: 100, title: { display: true, text: '% remembered', font: { family: 'Inter', size: 11 }, color: colors.inkSoft }, ticks: { font: { family: 'Inter', size: 10 }, color: colors.inkSoft, callback: (v) => { if (v === 100) return '100%'; if (v === 1) return '1%'; if (v === 0.01) return '0.01%'; if (v === 0.0001) return '1e-4%'; if (v === 1e-6) return '1e-6%'; return ''; } }, grid: { color: colors.grid } }
+        }
+      }
+    });
+  }
+
+  let backtestChart = null;
+  function updateBacktestChart() {
+    const colors = chartColors();
+    const curve = getCurve('named');
+    const labels = backtestData.map(d => d.era);
+    const predicted = backtestData.map(d => Math.round(d.popMillions * 1e6 * curve(d.yearsAgo)));
+    const actual = backtestData.map(d => d.actualNamed);
+
+    if (backtestChart) {
+      backtestChart.data.datasets[0].data = predicted;
+      backtestChart.data.datasets[1].data = actual;
+      backtestChart.update('none');
+      updateBacktestNote(predicted, actual);
+      return;
+    }
+
+    backtestChart = new Chart(document.getElementById('backtest-chart'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: 'Predicted', data: predicted, backgroundColor: colors.muted, borderWidth: 0 },
+          { label: 'Actual surviving names', data: actual, backgroundColor: colors.accent, borderWidth: 0 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, position: 'top', align: 'end', labels: { font: { family: 'Inter', size: 11 }, color: colors.inkSoft, boxWidth: 12, boxHeight: 12 } },
+          tooltip: { callbacks: { label: (i) => i.dataset.label + ': ' + i.parsed.y.toLocaleString() + ' names' } }
+        },
+        scales: {
+          x: { ticks: { font: { family: 'Inter', size: 10 }, color: colors.inkSoft, maxRotation: 30, minRotation: 30, autoSkip: false }, grid: { display: false } },
+          y: { type: 'logarithmic', title: { display: true, text: 'Named individuals (log)', font: { family: 'Inter', size: 11 }, color: colors.inkSoft }, ticks: { font: { family: 'Inter', size: 10 }, color: colors.inkSoft }, grid: { color: colors.grid } }
+        }
+      }
+    });
+    updateBacktestNote(predicted, actual);
+  }
+
+  function updateBacktestNote(predicted, actual) {
+    const ratios = predicted.map((p, i) => p / actual[i]);
+    const avgRatio = ratios.reduce((a,b) => a+b, 0) / ratios.length;
+    let note;
+    if (avgRatio < 0.5) note = 'The model under-predicts by roughly ' + (1/avgRatio).toFixed(1) + 'x. This is the expected direction — survival bias toward elites in ancient records inflates actual counts above what a uniform probability would predict. Pharaohs and senators are over-represented; their farmers are not.';
+    else if (avgRatio > 2) note = 'The model over-predicts by roughly ' + avgRatio.toFixed(1) + 'x. The named curve may be too generous, or pre-modern record loss was more severe than assumed.';
+    else note = 'The model is within ' + avgRatio.toFixed(1) + 'x of actual — a reasonable order-of-magnitude fit for the named tier.';
+    document.getElementById('backtest-note').textContent = note + ' The backtest always uses the named tier, since the others can\'t be measured against ancient records.';
+  }
+
+  // Event handlers
+  document.querySelectorAll('.def-btn').forEach(btn => {
+    btn.addEventListener('click', () => { currentDef = btn.dataset.def; update(); });
+  });
+  document.getElementById('time-slider').addEventListener('input', (e) => { currentTimeIdx = parseInt(e.target.value); update(); });
+  document.getElementById('digital-toggle').addEventListener('change', (e) => { digitalMode = e.target.checked; update(); });
+  document.getElementById('birth-year').addEventListener('input', update);
+  document.getElementById('lifespan').addEventListener('input', updatePersonal);
+
+  // Share buttons
+  document.getElementById('copy-btn').addEventListener('click', (e) => {
+    const text = document.getElementById('share-quote').textContent + '\n\n— ' + window.location.href;
+    navigator.clipboard.writeText(text).then(() => {
+      e.target.textContent = 'Copied';
+      e.target.classList.add('copied');
+      setTimeout(() => { e.target.textContent = 'Copy quote'; e.target.classList.remove('copied'); }, 1800);
+    });
+  });
+
+  document.getElementById('share-link-btn').addEventListener('click', (e) => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      e.target.textContent = 'Copied';
+      e.target.classList.add('copied');
+      setTimeout(() => { e.target.textContent = 'Copy link'; e.target.classList.remove('copied'); }, 1800);
+    });
+  });
+
+  document.getElementById('permalink').addEventListener('click', (e) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      e.target.textContent = 'link copied';
+      setTimeout(() => { e.target.textContent = 'share this page'; }, 1800);
+    });
+  });
+
+  // Re-render charts on color scheme change
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (decayChart) { decayChart.destroy(); decayChart = null; }
+      if (backtestChart) { backtestChart.destroy(); backtestChart = null; }
+      update();
+    });
+  }
+
+  update();
+})();
+</script>
+
+</body>
+</html>
